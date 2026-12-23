@@ -65,7 +65,7 @@ mac_wait() {  # step, max minutes
 mac_ssh_step() {  # test | shots: ssh-safe (ad hoc signing), detached so an ssh drop does not kill it
   mac "rm -f $MBASE/out/$1.done; cd $MBASE && nohup bash tools/mac-build.sh $1 > /dev/null 2>&1 &" || return 1
   local rc; rc=$(mac_wait "$1" 40)
-  mac "grep -E 'Executed [0-9]+ test|\\*\\* TEST|error:' $MBASE/out/$1.log | tail -8"
+  mac "grep -E 'Executed [0-9]+ test|\\*\\* TEST|error:|MAC_DISK_LOW' $MBASE/out/$1.log | tail -8"
   say "mac $1 exit=$rc"
   [ "$rc" = 0 ]
 }
@@ -88,7 +88,7 @@ PLIST
   rsync -e "$SSH" "$plist" "$MAC:$MBASE/out-$LABEL.plist" < /dev/null; rm -f "$plist"
   mac "rm -f $MBASE/out/$1.done; launchctl bootout gui/\$(id -u)/$LABEL 2>/dev/null; launchctl bootstrap gui/\$(id -u) $MBASE/out-$LABEL.plist" || return 1
   local rc; rc=$(mac_wait "$1" 45)
-  mac "launchctl bootout gui/\$(id -u)/$LABEL 2>/dev/null; tail -6 $MBASE/out/$1.log"
+  mac "launchctl bootout gui/\$(id -u)/$LABEL 2>/dev/null; grep -E 'MAC_DISK_LOW' $MBASE/out/$1.log; tail -6 $MBASE/out/$1.log"
   say "mac $1 exit=$rc"
   [ "$rc" = 0 ]
 }
