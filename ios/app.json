@@ -14,17 +14,17 @@
     "background": "#1B1230",
     "glyph": "A"
   },
-  "hub": "https://devbox.tail1b7793.ts.net:10000/af",
+  "hub": "https://app-factory-hub.vercel.app",
   "urls": {
-    "site": "https://devbox.tail1b7793.ts.net:10000/af/af-sample/",
-    "privacy": "https://devbox.tail1b7793.ts.net:10000/af/af-sample/privacy",
-    "terms": "https://devbox.tail1b7793.ts.net:10000/af/af-sample/terms",
-    "support": "https://devbox.tail1b7793.ts.net:10000/af/af-sample/support",
+    "site": "https://app-factory-hub.vercel.app/af-sample/",
+    "privacy": "https://app-factory-hub.vercel.app/af-sample/privacy",
+    "terms": "https://app-factory-hub.vercel.app/af-sample/terms",
+    "support": "https://app-factory-hub.vercel.app/af-sample/support",
     "eula": "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
   },
   "analytics": {
     "enabled": true,
-    "endpoint": "https://devbox.tail1b7793.ts.net:10000/af/e"
+    "endpoint": "https://app-factory-hub.vercel.app/e"
   },
   "flags": {
     "paywallAfterOnboarding": true,
