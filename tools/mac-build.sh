@@ -58,9 +58,10 @@ case "$STEP" in
     [ -n "$BN" ] || BN=$(date -u +%Y%m%d%H%M)
     AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEYFILE" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
     rm -rf "$OUT/App.xcarchive" "$OUT/export"
+    # unsigned archive, cloud-signed export: no new certificates (see the iOS workflow note)
     caffeinate -dimsu xcodebuild archive -project "$SCHEME.xcodeproj" -scheme "$SCHEME" -configuration Release \
       -destination 'generic/platform=iOS' -archivePath "$OUT/App.xcarchive" -derivedDataPath "$DD/device" \
-      "${AUTH[@]}" CURRENT_PROJECT_VERSION="$BN" || finish 5
+      CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= CURRENT_PROJECT_VERSION="$BN" || finish 5
     cp ExportOptions.plist "$OUT/ExportOptions.plist"
     [ "$STEP" = upload ] && /usr/libexec/PlistBuddy -c "Set :destination upload" "$OUT/ExportOptions.plist"
     xcodebuild -exportArchive -archivePath "$OUT/App.xcarchive" -exportOptionsPlist "$OUT/ExportOptions.plist" \
