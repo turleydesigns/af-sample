@@ -54,9 +54,15 @@ case "$STEP" in
       -destination "id=$U" -derivedDataPath "$DD/sim-max" -only-testing:"${SCHEME}UITests/ScreenshotTests" "${ADHOC[@]}"
     finish $? ;;
   archive|upload)
-    [ -f "$KEYFILE" ] || { echo "API key file missing: $KEYFILE"; finish 4; }
     [ -n "$BN" ] || BN=$(date -u +%Y%m%d%H%M)
-    AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEYFILE" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
+    # Signing identity: the Apple Account signed into Xcode on this Mac (Matt, Account Holder), which may use
+    # cloud-managed distribution signing. The team API key 9TJT2Q98FS gets "Cloud signing permission error"
+    # (checked on GitHub, Dec 23), so it is only used when ASC_SIGN_WITH_KEY=1 (e.g. after the key is given Admin).
+    AUTH=(-allowProvisioningUpdates)
+    if [ "${ASC_SIGN_WITH_KEY:-0}" = 1 ]; then
+      [ -f "$KEYFILE" ] || { echo "API key file missing: $KEYFILE"; finish 4; }
+      AUTH+=(-authenticationKeyPath "$KEYFILE" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
+    fi
     rm -rf "$OUT/App.xcarchive" "$OUT/export"
     # unsigned archive, cloud-signed export: no new certificates (see the iOS workflow note)
     caffeinate -dimsu xcodebuild archive -project "$SCHEME.xcodeproj" -scheme "$SCHEME" -configuration Release \
