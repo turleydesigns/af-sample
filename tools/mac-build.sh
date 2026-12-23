@@ -22,8 +22,8 @@ KEYFILE="${ASC_KEY_PATH:-$HOME/cora-work/app-factory/.keys/AuthKey_$KEY_ID.p8}"
 finish() { echo "$1" > "$DONE"; exit "$1"; }
 
 cd "$ROOT/ios" || finish 2
-SCHEME=$(python3 -c 'import json;print(json.load(open("../app.json"))["target"])')
-BUNDLE=$(python3 -c 'import json;print(json.load(open("../app.json"))["bundleId"])')
+SCHEME=$(python3 -c 'import json;print(json.load(open("app.json"))["target"])')
+BUNDLE=$(python3 -c 'import json;print(json.load(open("app.json"))["bundleId"])')
 xcodegen generate --quiet || finish 3
 
 sim() {  # name devicetype-prefix -> udid (created once, reused)

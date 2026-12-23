@@ -7,3 +7,4 @@ dd
 node_modules
 .DS_Store
 appstore/screenshots
+out-gha-*.log
