@@ -124,4 +124,6 @@ enum LaunchArgs {
     static var skipOnboarding: Bool { args.contains("-skipOnboarding") }
     static var showPaywall: Bool { args.contains("-showPaywall") }
     static var seedItems: Bool { args.contains("-seedItems") }
+    /// App Store screenshot runs: hide transient states (like "store not reachable") that must never be in a listing.
+    static var screenshots: Bool { args.contains("-screenshots") }
 }

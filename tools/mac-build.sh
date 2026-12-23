@@ -35,6 +35,7 @@ sim() {  # name devicetype-prefix -> udid (created once, reused)
     udid=$(xcrun simctl create "$name" "$dt" "$rt")
   fi
   xcrun simctl boot "$udid" 2>/dev/null || true
+  xcrun simctl bootstatus "$udid" -b > /dev/null 2>&1 || true
   xcrun simctl status_override "$udid" --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 2>/dev/null || true
   echo "$udid"
 }

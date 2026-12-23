@@ -75,6 +75,7 @@ jobs:
           set -o pipefail
           UDID=${{ steps.sim.outputs.shots }}
           xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b > /dev/null
           xcrun simctl status_override "$UDID" --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
           mkdir -p "$RUNNER_TEMP/shots"
           TEST_RUNNER_SHOTS_DIR="$RUNNER_TEMP/shots" xcodebuild test -project "$SCHEME.xcodeproj" -scheme "$SCHEME" \

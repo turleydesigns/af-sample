@@ -10,7 +10,7 @@ final class ScreenshotTests: XCTestCase {
 
     private func launch(_ extra: [String]) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-uiTesting", "-resetState"] + extra
+        app.launchArguments = ["-uiTesting", "-resetState", "-screenshots"] + extra
         app.launch()
         return app
     }

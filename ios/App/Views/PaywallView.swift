@@ -63,7 +63,7 @@ struct PaywallView: View {
                     if let err = store.lastError {
                         Text(err).font(.footnote).foregroundStyle(.red).accessibilityIdentifier("paywall.error")
                     }
-                    if store.loadFailed {
+                    if store.loadFailed && !LaunchArgs.screenshots {
                         Text("The App Store is not reachable right now. Prices shown are for reference.")
                             .font(.footnote).foregroundStyle(.secondary)
                     }
