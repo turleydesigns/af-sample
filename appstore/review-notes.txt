@@ -4,5 +4,5 @@ No account or sign-in is needed. Pro is unlocked with the in-app purchases liste
 
 Contact: Matt Turley, support@turleydesigns.com
 Sign-in required: No
-Privacy policy: https://devbox.tail1b7793.ts.net:10000/af/af-sample/privacy
-Support: https://devbox.tail1b7793.ts.net:10000/af/af-sample/support
+Privacy policy: https://app-factory-hub.vercel.app/af-sample/privacy
+Support: https://app-factory-hub.vercel.app/af-sample/support

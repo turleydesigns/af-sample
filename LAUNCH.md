@@ -7,7 +7,7 @@ Status any time: `python3 tools/asc.py status com.turleydesigns.afsample`.
 - App skeleton, paywall (StoreKit 2), settings, onboarding, analytics to the hub, feature flags, privacy manifest.
 - Icon and launch screen: `python3 tools/gen-icon.py .` (or `--source art.png`).
 - Listing text, keywords, privacy answers, age rating answers, review notes: `python3 tools/aso.py .` writes `appstore/`.
-- Live URLs (hub): site https://devbox.tail1b7793.ts.net:10000/af/af-sample/, privacy https://devbox.tail1b7793.ts.net:10000/af/af-sample/privacy, terms https://devbox.tail1b7793.ts.net:10000/af/af-sample/terms, support https://devbox.tail1b7793.ts.net:10000/af/af-sample/support.
+- Live URLs (hub): site https://app-factory-hub.vercel.app/af-sample/, privacy https://app-factory-hub.vercel.app/af-sample/privacy, terms https://app-factory-hub.vercel.app/af-sample/terms, support https://app-factory-hub.vercel.app/af-sample/support.
 - Tests + screenshots: `tools/ship-ios.sh test`, `tools/ship-ios.sh shots` (Mac, or GitHub with `--yes-gha`).
 - Signed archive proof: `tools/ship-ios.sh archive`.
 

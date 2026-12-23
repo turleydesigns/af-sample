@@ -13,6 +13,6 @@ PASS  description has no template token:
 PASS  description has no em dash: 
 PASS  keywords has no template token: 
 PASS  keywords has no em dash: 
-PASS  privacy url https: https://devbox.tail1b7793.ts.net:10000/af/af-sample/privacy
-PASS  support url https: https://devbox.tail1b7793.ts.net:10000/af/af-sample/support
-PASS  terms url https: https://devbox.tail1b7793.ts.net:10000/af/af-sample/terms
+PASS  privacy url https: https://app-factory-hub.vercel.app/af-sample/privacy
+PASS  support url https: https://app-factory-hub.vercel.app/af-sample/support
+PASS  terms url https: https://app-factory-hub.vercel.app/af-sample/terms
