@@ -1,0 +1,81 @@
+{
+  "identifier": "45411893",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "59.99",
+      "familyShareable": false,
+      "internalID": "3861564366",
+      "localizations": [
+        {
+          "description": "Pay once, keep Pro forever.",
+          "displayName": "Pro lifetime",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.turleydesigns.afsample.pro.lifetime",
+      "referenceName": "Pro lifetime",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_developerTeamID": "NVQMN45T46",
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [
+    {
+      "id": "10732833",
+      "localizations": [],
+      "name": "Pro",
+      "subscriptions": [
+        {
+          "displayPrice": "29.99",
+          "familyShareable": false,
+          "internalID": "0378699452",
+          "localizations": [
+            {
+              "description": "Everything in Pro, billed once a year.",
+              "displayName": "Pro yearly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.turleydesigns.afsample.pro.yearly",
+          "referenceName": "Pro yearly",
+          "adHocOffers": [],
+          "codeOffers": [],
+          "groupNumber": 1,
+          "introductoryOffer": null,
+          "recurringSubscriptionPeriod": "P1Y",
+          "subscriptionGroupID": "10732833",
+          "type": "RecurringSubscription"
+        },
+        {
+          "displayPrice": "4.99",
+          "familyShareable": false,
+          "internalID": "2627163826",
+          "localizations": [
+            {
+              "description": "Everything in Pro, billed monthly.",
+              "displayName": "Pro monthly",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.turleydesigns.afsample.pro.monthly",
+          "referenceName": "Pro monthly",
+          "adHocOffers": [],
+          "codeOffers": [],
+          "groupNumber": 2,
+          "introductoryOffer": null,
+          "recurringSubscriptionPeriod": "P1M",
+          "subscriptionGroupID": "10732833",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

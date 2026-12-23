@@ -1,0 +1,143 @@
+name: iOS build
+
+# Stamped from turleydesigns/app-factory. Runs ONLY when started (tools/ship-ios.sh --where gha, or the
+# Actions tab), never on every push: macOS runners bill 10x on private repos and the free quota is small.
+# Matt's Mac is the default builder; this is the fallback when it sleeps.
+#
+#   steps=test      unit + UI tests on a simulator, unsigned
+#   steps=shots     test + App Store screenshots (6.9 inch) uploaded as an artifact
+#   steps=archive   test + signed Release archive + exported .ipa (proves signing; nothing leaves GitHub)
+#   steps=upload    archive + upload to TestFlight (needs the app record in App Store Connect)
+#
+# Signing: automatic, cloud-managed, through the App Store Connect API key in the repo secrets
+# APPSTORE_KEY_ID, APPSTORE_ISSUER_ID, APPSTORE_API_KEY_P8 (set once by new-app --github; same key as
+# Greenhouse and Famjam). Never use an em dash (U+2014) anywhere.
+
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: "test | shots | archive | upload"
+        type: choice
+        options: [test, shots, archive, upload]
+        default: test
+      build_number:
+        description: "CFBundleVersion (blank = run number)"
+        type: string
+        default: ""
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: ios
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode and simulators
+        run: |
+          xcodebuild -version
+          command -v xcodegen || brew install xcodegen
+
+      - name: Generate project
+        run: xcodegen generate
+
+      # Resolve a concrete device: preinstalled simulators change with the runner image.
+      - name: Pick simulators
+        id: sim
+        run: |
+          pick() { xcrun simctl list devices available -j | jq -r --arg p "$1" '[.devices | to_entries[] | select(.key | test("iOS")) | .value[] | select(.name | startswith($p))] | last | .udid // empty'; }
+          TEST=$(pick "iPhone 17 Pro"); [ -n "$TEST" ] || TEST=$(pick "iPhone 16 Pro"); [ -n "$TEST" ] || TEST=$(pick "iPhone")
+          SHOTS=$(pick "iPhone 17 Pro Max"); [ -n "$SHOTS" ] || SHOTS=$(pick "iPhone 16 Pro Max"); [ -n "$SHOTS" ] || SHOTS=$TEST
+          echo "test=$TEST shots=$SHOTS"
+          echo "test=$TEST" >> "$GITHUB_OUTPUT"; echo "shots=$SHOTS" >> "$GITHUB_OUTPUT"
+
+      - name: Unit and UI tests
+        run: |
+          set -o pipefail
+          SCHEME=$(ls -d *.xcodeproj | head -1 | sed 's/.xcodeproj//')
+          echo "SCHEME=$SCHEME" >> "$GITHUB_ENV"
+          xcodebuild test -project "$SCHEME.xcodeproj" -scheme "$SCHEME" \
+            -destination "id=${{ steps.sim.outputs.test }}" -resultBundlePath "$RUNNER_TEMP/tests.xcresult" \
+            -skip-testing:"${SCHEME}UITests/ScreenshotTests" \
+            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= | tee "$RUNNER_TEMP/test.log" | grep -E "Test Case .*(passed|failed)|error:|\*\* TEST|Executed [0-9]+ test"
+
+      - name: Screenshots (6.9 inch)
+        if: inputs.steps != 'test'
+        run: |
+          set -o pipefail
+          UDID=${{ steps.sim.outputs.shots }}
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl status_override "$UDID" --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4 || true
+          mkdir -p "$RUNNER_TEMP/shots"
+          TEST_RUNNER_SHOTS_DIR="$RUNNER_TEMP/shots" xcodebuild test -project "$SCHEME.xcodeproj" -scheme "$SCHEME" \
+            -destination "id=$UDID" -only-testing:"${SCHEME}UITests/ScreenshotTests" \
+            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= | grep -E "Test Case .*(passed|failed)|error:|\*\* TEST"
+          ls -la "$RUNNER_TEMP/shots"
+
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.steps != 'test'
+        with:
+          name: screenshots-raw
+          path: ${{ runner.temp }}/shots
+          if-no-files-found: ignore
+
+      - name: Stage App Store Connect API key
+        if: inputs.steps == 'archive' || inputs.steps == 'upload'
+        env:
+          KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+          KEY_P8: ${{ secrets.APPSTORE_API_KEY_P8 }}
+        run: |
+          [ -n "$KEY_ID" ] && [ -n "$KEY_P8" ] || { echo "::error::APPSTORE_KEY_ID / APPSTORE_API_KEY_P8 secrets are not set (run new-app --github or tools/set-secrets.sh)"; exit 1; }
+          mkdir -p ~/private_keys
+          printf '%s' "$KEY_P8" > ~/private_keys/AuthKey_${KEY_ID}.p8
+          chmod 600 ~/private_keys/AuthKey_${KEY_ID}.p8
+
+      - name: Archive (Release, automatic signing via the API key)
+        if: inputs.steps == 'archive' || inputs.steps == 'upload'
+        env:
+          ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
+          KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+        run: |
+          set -o pipefail
+          BN="${{ inputs.build_number }}"; [ -n "$BN" ] || BN=${{ github.run_number }}
+          xcodebuild archive -project "$SCHEME.xcodeproj" -scheme "$SCHEME" -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -allowProvisioningUpdates -authenticationKeyPath ~/private_keys/AuthKey_${KEY_ID}.p8 \
+            -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID" \
+            CURRENT_PROJECT_VERSION="$BN" | tail -25
+
+      - name: Export signed .ipa (or upload to TestFlight)
+        if: inputs.steps == 'archive' || inputs.steps == 'upload'
+        env:
+          ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
+          KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+        run: |
+          set -o pipefail
+          DEST=export; [ "${{ inputs.steps }}" = upload ] && DEST=upload
+          /usr/libexec/PlistBuddy -c "Set :destination $DEST" ExportOptions.plist
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportOptionsPlist ExportOptions.plist \
+            -exportPath "$RUNNER_TEMP/export" -allowProvisioningUpdates \
+            -authenticationKeyPath ~/private_keys/AuthKey_${KEY_ID}.p8 -authenticationKeyID "$KEY_ID" \
+            -authenticationKeyIssuerID "$ISSUER_ID" | tail -25
+          if [ "$DEST" = export ]; then
+            IPA=$(ls "$RUNNER_TEMP/export"/*.ipa | head -1)
+            mkdir -p "$RUNNER_TEMP/ipa" && unzip -q "$IPA" -d "$RUNNER_TEMP/ipa"
+            APP=$(ls -d "$RUNNER_TEMP/ipa"/Payload/*.app | head -1)
+            echo "### Signed archive" >> "$GITHUB_STEP_SUMMARY"
+            codesign -dv "$APP" 2>&1 | grep -E "Identifier|Authority|TeamIdentifier" | tee -a "$GITHUB_STEP_SUMMARY"
+            ls -la "$RUNNER_TEMP/export" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Uploaded build to TestFlight (processing takes 5 to 30 minutes)." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Clean up secrets
+        if: always()
+        run: rm -rf ~/private_keys

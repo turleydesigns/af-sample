@@ -1,0 +1,29 @@
+{
+  "apiAttributes": {
+    "alcoholTobaccoOrDrugUseOrReferences": "NONE",
+    "contests": "NONE",
+    "gamblingSimulated": "NONE",
+    "horrorOrFearThemes": "NONE",
+    "matureOrSuggestiveThemes": "NONE",
+    "medicalOrTreatmentInformation": "NONE",
+    "profanityOrCrudeHumor": "NONE",
+    "sexualContentGraphicAndNudity": "NONE",
+    "sexualContentOrNudity": "NONE",
+    "violenceCartoonOrFantasy": "NONE",
+    "violenceRealistic": "NONE",
+    "violenceRealisticProlongedGraphicOrSadistic": "NONE",
+    "gambling": false,
+    "unrestrictedWebAccess": false,
+    "kidsAgeBand": null
+  },
+  "answersForTheForm": [
+    "Every content descriptor (violence, sexual content, profanity, horror, drugs, gambling, contests, medical): None",
+    "Unrestricted web access: No",
+    "User-generated content shared with others: No",
+    "Messaging or chat between users: No",
+    "Advertising: No",
+    "AI-generated content or chatbot features: No",
+    "Health or wellness topics: No",
+    "Expected result: 4+ (unless any answer above is Yes)"
+  ]
+}

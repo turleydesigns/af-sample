@@ -1,0 +1,9 @@
+*.xcodeproj
+xcuserdata
+DerivedData
+build
+out
+dd
+node_modules
+.DS_Store
+appstore/screenshots

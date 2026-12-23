@@ -1,0 +1,36 @@
+{
+  "app": "AF Sample",
+  "doYouCollectData": true,
+  "tracking": false,
+  "dataTypes": [
+    {
+      "category": "Usage Data",
+      "dataType": "Product Interaction",
+      "linkedToUser": false,
+      "usedForTracking": false,
+      "purposes": [
+        "Analytics"
+      ]
+    },
+    {
+      "category": "Identifiers",
+      "dataType": "Device ID",
+      "linkedToUser": false,
+      "usedForTracking": false,
+      "purposes": [
+        "Analytics"
+      ]
+    },
+    {
+      "category": "Purchases",
+      "dataType": "Purchase History",
+      "linkedToUser": false,
+      "usedForTracking": false,
+      "purposes": [
+        "App Functionality"
+      ]
+    }
+  ],
+  "howToEnter": "App Store Connect > the app > App Privacy > Get Started: answer Yes to collecting data, tick each dataType, then for each: the purposes listed, Linked to user = linkedToUser, Tracking = usedForTracking. Publish.",
+  "privacyPolicyUrl": "https://devbox.tail1b7793.ts.net:10000/af/af-sample/privacy"
+}

@@ -1,0 +1,159 @@
+{
+  "type": "ios",
+  "name": "AF Sample",
+  "slug": "af-sample",
+  "target": "AFSample",
+  "bundleId": "com.turleydesigns.afsample",
+  "teamId": "NVQMN45T46",
+  "company": "Turley Designs LLC",
+  "supportEmail": "support@turleydesigns.com",
+  "version": "0.1.0",
+  "minIOS": "17.0",
+  "brand": {
+    "color": "#E2553D",
+    "background": "#1B1230",
+    "glyph": "A"
+  },
+  "hub": "https://devbox.tail1b7793.ts.net:10000/af",
+  "urls": {
+    "site": "https://devbox.tail1b7793.ts.net:10000/af/af-sample/",
+    "privacy": "https://devbox.tail1b7793.ts.net:10000/af/af-sample/privacy",
+    "terms": "https://devbox.tail1b7793.ts.net:10000/af/af-sample/terms",
+    "support": "https://devbox.tail1b7793.ts.net:10000/af/af-sample/support",
+    "eula": "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+  },
+  "analytics": {
+    "enabled": true,
+    "endpoint": "https://devbox.tail1b7793.ts.net:10000/af/e"
+  },
+  "flags": {
+    "paywallAfterOnboarding": true,
+    "showStreak": false
+  },
+  "freeLimit": 3,
+  "store": {
+    "groupName": "Pro",
+    "revenuecat": false,
+    "revenuecatPublicKey": "",
+    "products": [
+      {
+        "id": "com.turleydesigns.afsample.pro.yearly",
+        "type": "auto",
+        "period": "P1Y",
+        "price": "29.99",
+        "name": "Pro yearly",
+        "description": "Everything in Pro, billed once a year."
+      },
+      {
+        "id": "com.turleydesigns.afsample.pro.monthly",
+        "type": "auto",
+        "period": "P1M",
+        "price": "4.99",
+        "name": "Pro monthly",
+        "description": "Everything in Pro, billed monthly."
+      },
+      {
+        "id": "com.turleydesigns.afsample.pro.lifetime",
+        "type": "nonconsumable",
+        "price": "59.99",
+        "name": "Pro lifetime",
+        "description": "Pay once, keep Pro forever."
+      }
+    ]
+  },
+  "onboarding": [
+    {
+      "title": "Welcome to AF Sample",
+      "body": "Factory proof, throwaway",
+      "symbol": "sparkles"
+    },
+    {
+      "title": "Add what matters",
+      "body": "Keep your list short and in one place.",
+      "symbol": "plus.circle"
+    },
+    {
+      "title": "Private by default",
+      "body": "Your items stay on this iPhone. We only count anonymous app events.",
+      "symbol": "lock.shield"
+    }
+  ],
+  "paywall": {
+    "headline": "Go Pro",
+    "subhead": "Unlimited items and every future feature.",
+    "bullets": [
+      "Unlimited items",
+      "All future Pro features",
+      "Support an independent developer"
+    ]
+  },
+  "aso": {
+    "title": "AF Sample",
+    "subtitle": "Factory proof, throwaway",
+    "keywords": "list,simple,private,tracker,daily,habit,notes",
+    "promotionalText": "Factory proof, throwaway",
+    "description": "AF Sample keeps what matters in one short list.\n\nWHAT YOU GET\n- A clean list that opens fast\n- Pro: unlimited items\n- Private: your items stay on your iPhone\n\nSubscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel in your Apple Account settings.",
+    "primaryCategory": "PRODUCTIVITY",
+    "secondaryCategory": "UTILITIES",
+    "copyright": "2026 Turley Designs LLC",
+    "screenshots": [
+      {
+        "test": "testShot01Home",
+        "caption": "One short list. Nothing else."
+      },
+      {
+        "test": "testShot02Onboarding",
+        "caption": "Set up in seconds"
+      },
+      {
+        "test": "testShot03Paywall",
+        "caption": "Go Pro for unlimited items"
+      },
+      {
+        "test": "testShot04Settings",
+        "caption": "Private by default"
+      }
+    ]
+  },
+  "privacy": {
+    "tracking": false,
+    "collected": [
+      {
+        "type": "PRODUCT_INTERACTION",
+        "linked": false,
+        "tracking": false,
+        "purposes": [
+          "ANALYTICS"
+        ]
+      },
+      {
+        "type": "DEVICE_ID",
+        "linked": false,
+        "tracking": false,
+        "purposes": [
+          "ANALYTICS"
+        ]
+      },
+      {
+        "type": "PURCHASE_HISTORY",
+        "linked": false,
+        "tracking": false,
+        "purposes": [
+          "APP_FUNCTIONALITY"
+        ]
+      }
+    ]
+  },
+  "ageRating": {
+    "usesAI": false,
+    "userGeneratedContentShared": false,
+    "webAccess": false
+  },
+  "review": {
+    "notes": "No account or sign-in is needed. Pro is unlocked with the in-app purchases listed on the paywall (Settings > Go Pro). Restore Purchases is in Settings.",
+    "contactFirstName": "Matt",
+    "contactLastName": "Turley",
+    "contactEmail": "support@turleydesigns.com",
+    "contactPhone": ""
+  }
+}

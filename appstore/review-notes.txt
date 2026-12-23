@@ -1,0 +1,8 @@
+App Review notes for AF Sample (com.turleydesigns.afsample)
+
+No account or sign-in is needed. Pro is unlocked with the in-app purchases listed on the paywall (Settings > Go Pro). Restore Purchases is in Settings.
+
+Contact: Matt Turley, support@turleydesigns.com
+Sign-in required: No
+Privacy policy: https://devbox.tail1b7793.ts.net:10000/af/af-sample/privacy
+Support: https://devbox.tail1b7793.ts.net:10000/af/af-sample/support

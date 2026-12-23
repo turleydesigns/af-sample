@@ -1,0 +1,87 @@
+# XcodeGen project for AF Sample, stamped from turleydesigns/app-factory (templates/ios).
+# Generate with: xcodegen generate   (the .xcodeproj is gitignored; this file is the source of truth)
+# One source of truth for names, products, flags and copy: ../app.json (bundled into the app).
+# Never use an em dash (U+2014) anywhere.
+
+name: AFSample
+options:
+  bundleIdPrefix: com.turleydesigns
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+# __REVENUECAT_PACKAGES__
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    DEVELOPMENT_TEAM: NVQMN45T46 # Turley Designs LLC
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    SWIFT_EMIT_LOC_STRINGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+targets:
+  AFSample:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: ../app.json
+        buildPhase: resources
+    # __REVENUECAT_DEPENDENCY__
+    info:
+      path: App/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: "AF Sample"
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+          UIImageName: LaunchLogo
+          UIImageRespectsSafeAreaInsets: true
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.turleydesigns.afsample
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    scheme:
+      testTargets:
+        - AFSampleTests
+        - AFSampleUITests
+      # local StoreKit testing (simulator, no Apple ID); generated from app.json by tools/gen-storekit.py
+      storeKitConfiguration: StoreKit/Products.storekit
+      gatherCoverageData: false
+
+  AFSampleTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: AppTests
+      - path: StoreKit/Products.storekit
+        buildPhase: resources
+    dependencies:
+      - target: AFSample
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.turleydesigns.afsample.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+  AFSampleUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: AppUITests
+    dependencies:
+      - target: AFSample
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.turleydesigns.afsample.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: AFSample

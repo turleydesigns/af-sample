@@ -1,0 +1,18 @@
+PASS  title: 9/30 chars
+PASS  subtitle: 24/30 chars
+PASS  keywords: 45/100 chars
+PASS  promotionalText: 24/170 chars
+PASS  description: 306/4000 chars
+PASS  keywords format: comma separated, no spaces after commas
+PASS  keywords not repeating title/subtitle words (advice): none
+PASS  title has no template token: 
+PASS  title has no em dash: 
+PASS  subtitle has no template token: 
+PASS  subtitle has no em dash: 
+PASS  description has no template token: 
+PASS  description has no em dash: 
+PASS  keywords has no template token: 
+PASS  keywords has no em dash: 
+PASS  privacy url https: https://devbox.tail1b7793.ts.net:10000/af/af-sample/privacy
+PASS  support url https: https://devbox.tail1b7793.ts.net:10000/af/af-sample/support
+PASS  terms url https: https://devbox.tail1b7793.ts.net:10000/af/af-sample/terms
